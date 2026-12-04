@@ -18,6 +18,7 @@ REFERENCE_DIR = Path(r"C:/My Web Sites/plasico copy/plasico.bg")
 
 sys.path.insert(0, str(DIR))
 from build_products_map import collect_all_products  # noqa: E402
+from private_seo import apply_private_seo  # noqa: E402
 
 CATEGORY_META = {
     "laptopi": {
@@ -187,12 +188,7 @@ def load_shell() -> dict[str, str]:
         head = "<!DOCTYPE html>" + head + "</head>"
         head = head.replace('href="home.css"', 'href="product-page.css"')
         head = re.sub(r"<title>.*?</title>", "<title>{{TITLE}}</title>", head, count=1, flags=re.S)
-        head = re.sub(
-            r'<meta name="description" content="[^"]*"',
-            '<meta name="description" content="{{DESCRIPTION}}"',
-            head,
-            count=1,
-        )
+        head = apply_private_seo(head)
     header = extract_between(index_html, '<header id="site-header"', "</header>")
     if header:
         header = '<header id="site-header"' + header
@@ -447,8 +443,7 @@ def render_main(prod: dict, products: list[dict], url_map: dict[str, str]) -> st
 def render_page(prod: dict, products: list[dict], url_map: dict[str, str], shell: dict[str, str]) -> str:
     title = prod.get("title") or "Продукт"
     page_title = escape(f"{title} • {prod['id']} | Plasico.bg")
-    desc = escape(f"{title} — поръчай онлайн или на ☎ 0700 20 810")
-    head = shell["head"].replace("{{TITLE}}", page_title).replace("{{DESCRIPTION}}", desc)
+    head = apply_private_seo(shell["head"].replace("{{TITLE}}", page_title))
     main = render_main(prod, products, url_map)
     return "\n".join([head, shell["body_open"], shell["header"], main, shell["footer_tail"], "</html>\n"])
 

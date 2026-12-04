@@ -1,8 +1,8 @@
 # Plasico Hot Summer Sale 2026 — Spatial Minimalism Redesign
 
-Local redesign of the [Plasico Hot Summer Sale 2026](https://plasico.bg/hot-summer-sale-2026) campaign page.
+Private redesign of the Plasico Hot Summer Sale 2026 campaign page.
 
-**Live preview:** https://plasico.vercel.app/
+This preview is **not a public site**: search engines are told not to index it (`robots.txt` + `X-Robots-Tag: noindex`), and the Vercel deployment is password-protected. Do not add Open Graph, Twitter, or other SEO tags.
 
 ## Source of truth
 
@@ -35,8 +35,9 @@ python scrape_live_campaign.py       # sync live products
 
 ## Deploy
 
-- **GitHub:** https://github.com/simonavendi/plasico
+- **GitHub:** https://github.com/simonavendi/plasico (keep this repository **private**)
 - **Vercel:** project `plasico`, `outputDirectory` = `plasico/plasico.bg` (see `vercel.json`)
+- **Access:** password protection is enabled on all deployments in the Vercel project settings
 
 ```bash
 npx vercel --prod
