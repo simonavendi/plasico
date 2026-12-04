@@ -17,6 +17,7 @@ LINK_MAP = DIR / "link-map.json"
 CAMPAIGN_DIR = DIR / "hot-summer-sale-2026"
 
 sys.path.insert(0, str(DIR))
+from private_seo import apply_private_seo  # noqa: E402
 from scrape_live_campaign import render_product  # noqa: E402
 
 
@@ -238,38 +239,7 @@ def customize_catalog_head(
     page_path: str | None = None,
 ) -> str:
     head = re.sub(r"<title>.*?</title>", f"<title>{escape(title)}</title>", head, flags=re.DOTALL)
-    head = re.sub(
-        r'<meta name="description" content="[^"]*"',
-        f'<meta name="description" content="{escape(description)}"',
-        head,
-    )
-    if page_path:
-        og_url = f"https://plasico.vercel.app/{page_path.replace(chr(92), '/')}"
-        head = re.sub(
-            r'<meta property="og:title" content="[^"]*"',
-            f'<meta property="og:title" content="{escape(title)}"',
-            head,
-        )
-        head = re.sub(
-            r'<meta property="og:description" content="[^"]*"',
-            f'<meta property="og:description" content="{escape(description)}"',
-            head,
-        )
-        head = re.sub(
-            r'<meta property="og:url" content="[^"]*"',
-            f'<meta property="og:url" content="{escape(og_url)}"',
-            head,
-        )
-        head = re.sub(
-            r'<meta name="twitter:title" content="[^"]*"',
-            f'<meta name="twitter:title" content="{escape(title)}"',
-            head,
-        )
-        head = re.sub(
-            r'<meta name="twitter:description" content="[^"]*"',
-            f'<meta name="twitter:description" content="{escape(description)}"',
-            head,
-        )
+    head = apply_private_seo(head)
     if 'data-redesign="spatial-minimalism"' not in head:
         head = head.replace('<html lang="bg">', '<html lang="bg" data-redesign="spatial-minimalism">')
         head = head.replace('<html class="dark"', '<html data-redesign="spatial-minimalism"')

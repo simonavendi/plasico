@@ -22,6 +22,8 @@ plasico/plasico.bg/live-main.html
 Thumbs.db
 .DS_Store
 *.log
+__pycache__/
+*.py[cod]
 
 # Local dev scripts output
 products.json

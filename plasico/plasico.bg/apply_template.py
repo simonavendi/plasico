@@ -19,6 +19,7 @@ from urllib.parse import urlparse
 
 from build_campaign_catalog import catalog_scripts_html
 from patch_header_restructure import header_categories_script, patch_template_header
+from private_seo import apply_private_seo
 
 ROOT = Path(__file__).parent
 TEMPLATE = ROOT / "hot-summer-sale-2026.html"
@@ -718,11 +719,7 @@ def build_campaign_nav(from_page: str, active_slug: str, link_map: dict, categor
 
 def customize_head(head: str, title: str, description: str) -> str:
     head = re.sub(r"<title>.*?</title>", f"<title>{escape(title)}</title>", head, flags=re.DOTALL)
-    head = re.sub(
-        r'<meta name="description" content="[^"]*"',
-        f'<meta name="description" content="{escape(description)}"',
-        head,
-    )
+    head = apply_private_seo(head)
     if 'data-redesign="spatial-minimalism"' not in head:
         head = head.replace('<html lang="bg">', '<html lang="bg" data-redesign="spatial-minimalism">')
         head = head.replace('<html class="dark"', '<html data-redesign="spatial-minimalism"')
